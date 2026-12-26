@@ -452,7 +452,7 @@ visibility / export / import capability / caller class count restrictionとは�
 
 可能な限り各プロパティ軸を独立して保持する。
 
-例:
+次は複数の宣言種別にまたがる**概念上の抜粋**であり、単一宣言の完全なcanonical property集合ではない。対象宣言種別も示していないため、Bitlang Preprocessedの境界入力やvalidatorのvalid fixtureとしてそのまま使用してはならない。個別のpropertyの意味と直交性だけを説明する。
 
 ```text
 Private Unprotected Unexported
@@ -464,6 +464,10 @@ Auto_release Releasable Unreleased
 Local_lifetime Initialized Declaration_initialization Scope_end_finalization
 unnullable Required Unconst
 ```
+
+正規語彙、property軸の必須性、および宣言種別ごとの適用対象は、Bitlang本体の機械可読schema `spec/preprocessed/properties.json` を正本とする。この文書はその契約を説明する。schemaを変更した場合は本書の説明と例を同じ変更で照合し、宣言種別ごとの完全なcanonical例はschemaの必須軸を全て満たす場合に限って掲載する。
+
+このrepoには現時点でcanonical boundary validatorとschema連動fixtureがない。validatorを追加する作業では、文書に概念上の抜粋しかないことを保ち、別途管理された完全例だけをvalid fixtureとして接続する。文書例の存在だけで境界検証済みとは扱わない。
 
 ただし、独立した軸であっても全組み合わせが合法とは限らない。
 
